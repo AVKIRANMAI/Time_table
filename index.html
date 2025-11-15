@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weekly Schedule - Simple Grid</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --gap: 14px;
+      --time-col: 120px;
+      --pill-height: 42px;
+      --radius: 22px;
+      --bg: #fff;
+      --font: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --muted: #2b2b2b;
+    }
+
+    body{
+      font-family: var(--font);
+      background: #fff;
+      margin: 20px;
+      color: var(--muted);
+    }
+
+    .title {
+      text-align:center;
+      font-size:34px;
+      font-weight:700;
+      margin: 6px 0 20px;
+      letter-spacing:0.2px;
+    }
+
+    .timetable {
+      display: grid;
+      grid-template-columns: var(--time-col) repeat(5, 1fr);
+      gap: var(--gap);
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    /* Day headers */
+    .day {
+      text-align: center;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 20px;
+      background: #ffdce6; /* pinkish */
+      color: #2b2b2b;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.04);
+    }
+
+    .time {
+      display:flex;
+      align-items:center;
+      height: var(--pill-height);
+      justify-content:flex-start;
+      padding-left: 10px;
+      font-weight:700;
+      background: #d5f0f4; /* time label aqua */
+      border-radius: var(--radius);
+      color: #053b3a;
+    }
+
+    /* container for slots in each cell column */
+    .col {
+      display: grid;
+      grid-auto-rows: var(--pill-height);
+      gap: 12px;
+      padding: 6px 6px 6px 6px;
+    }
+
+    .slot {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: 20px;
+      font-weight:600;
+      color: #07323a;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+    }
+
+    /* pastel colors for columns (alternating) */
+    .col:nth-child(1) .slot { background: #ffdede; } /* Monday - pink */
+    .col:nth-child(2) .slot { background: #fff2bf; } /* Tuesday - yellow */
+    .col:nth-child(3) .slot { background: #ffdede; } /* Wednesday - pink */
+    .col:nth-child(4) .slot { background: #fff2bf; } /* Thursday - yellow */
+    .col:nth-child(5) .slot { background: #ffdede; } /* Friday - pink */
+
+    /* small text inside a slot */
+    .slot small {
+      display:block;
+      font-size:13px;
+      opacity:0.9;
+      margin-top:2px;
+      color: #123;
+    }
+
+    /* note bar */
+    .note {
+      grid-column: 1 / -1;
+      margin-top: 18px;
+      display:block;
+      height: 40px;
+      background: #d8f2f8;
+      border-radius: 20px;
+      line-height: 40px;
+      padding-left: 12px;
+      font-weight:700;
+      color:#045056;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width: 820px){
+      .timetable { grid-template-columns: 90px repeat(5, 1fr); gap:10px; }
+      .title { font-size: 26px; }
+      :root { --pill-height: 38px; --time-col: 90px; }
+    }
+
+    @media (max-width: 520px){
+      /* stack days under each other on very small screens */
+      .timetable { grid-template-columns: 1fr; }
+      .time { justify-content:center; }
+      .day { margin-top: 6px; }
+      .col { grid-auto-rows: var(--pill-height); grid-template-columns: repeat(1,1fr); }
+      .note { margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="title">Weekly schedule</h1>
+
+  <div class="timetable">
+    <!-- header: empty top-left + day headings -->
+    <div></div>
+    <div class="day">Monday</div>
+    <div class="day">Tuesday</div>
+    <div class="day">Wednesday</div>
+    <div class="day">Thursday</div>
+    <div class="day">Friday</div>
+
+    <!-- Row of times + 5 columns of slots (each col has same number of slots) -->
+    <!-- Time labels column -->
+    <div>
+      <div class="time">08:00</div>
+      <div style="height:12px"></div> <!-- spacing matched to grid gap for visual flow -->
+      <div class="time">09:00</div>
+      <div style="height:12px"></div>
+      <div class="time">10:00</div>
+      <div style="height:12px"></div>
+      <div class="time">11:00</div>
+      <div style="height:12px"></div>
+      <div class="time">12:00</div>
+      <div style="height:12px"></div>
+      <div class="time">13:00</div>
+      <div style="height:12px"></div>
+      <div class="time">14:00</div>
+      <div style="height:12px"></div>
+      <div class="time">15:00</div>
+      <div style="height:12px"></div>
+      <div class="time">16:00</div>
+    </div>
+
+    <!-- Monday column -->
+    <div class="col">
+      <div class="slot">Math <small>PT</small></div>
+      <div class="slot">English <small>Grammar</small></div>
+      <div class="slot">EVS <small>Activity</small></div>
+      <div class="slot">Snack / Break</div>
+      <div class="slot">Computer <small>Lab</small></div>
+      <div class="slot">Arts</div>
+      <div class="slot">Music</div>
+      <div class="slot">Sports</div>
+      <div class="slot">Home Work</div>
+    </div>
+
+    <!-- Tuesday column -->
+    <div class="col">
+      <div class="slot">Hindi</div>
+      <div class="slot">Math</div>
+      <div class="slot">Science <small>Experiment</small></div>
+      <div class="slot">Drawing</div>
+      <div class="slot">PT</div>
+      <div class="slot">Library</div>
+      <div class="slot">ICT</div>
+      <div class="slot">Club</div>
+      <div class="slot">Revision</div>
+    </div>
+
+    <!-- Wednesday column -->
+    <div class="col">
+      <div class="slot">English</div>
+      <div class="slot">Math <small>Worksheet</small></div>
+      <div class="slot">EVS</div>
+      <div class="slot">Break</div>
+      <div class="slot">Computer</div>
+      <div class="slot">Drawing</div>
+      <div class="slot">Music</div>
+      <div class="slot">PT</div>
+      <div class="slot">Exam Prep</div>
+    </div>
+
+    <!-- Thursday column -->
+    <div class="col">
+      <div class="slot">Math</div>
+      <div class="slot">Hindi</div>
+      <div class="slot">Science</div>
+      <div class="slot">Snack</div>
+      <div class="slot">Library</div>
+      <div class="slot">Arts</div>
+      <div class="slot">ICT</div>
+      <div class="slot">Club</div>
+      <div class="slot">Wrap-up</div>
+    </div>
+
+    <!-- Friday column -->
+    <div class="col">
+      <div class="slot">Assembly</div>
+      <div class="slot">Math <small>Quiz</small></div>
+      <div class="slot">English</div>
+      <div class="slot">Break</div>
+      <div class="slot">EVS</div>
+      <div class="slot">Craft</div>
+      <div class="slot">Music</div>
+      <div class="slot">Sports</div>
+      <div class="slot">Send-off</div>
+    </div>
+
+    <!-- Note bar across bottom -->
+    <div class="note">Note: PT = Physical Training. Exams / special events will be notified in advance.</div>
+  </div>
+
+</body>
+</html>
